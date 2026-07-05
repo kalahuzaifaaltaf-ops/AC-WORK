@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALI RAZA — AC Sale, Purchase &amp; Repair | Karachi</title>
+<meta name="description" content="Buy new or used AC, sell your old AC, or book same-day repair. Trusted split &amp; inverter AC service across Karachi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4FBFC;
+    --bg-2:#E6F5F8;
+    --panel:#FFFFFF;
+    --deep:#072B33;
+    --deep-2:#0B3B44;
+    --cyan:#0FA9C9;
+    --cyan-2:#5FDCEC;
+    --coral:#FF6B45;
+    --coral-2:#FF8B67;
+    --ink:#0A2027;
+    --slate:#587078;
+    --line:rgba(7,43,51,0.12);
+    --radius:16px;
+    --shadow-sm:0 2px 14px rgba(7,43,51,0.06);
+    --shadow-md:0 20px 46px rgba(7,43,51,0.14);
+    --display:'Space Grotesk', sans-serif;
+    --body:'Work Sans', sans-serif;
+    --mono:'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--body);
+    line-height:1.6; overflow-x:hidden; font-size:15.5px;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  ul{list-style:none;}
+  button{font-family:inherit;}
+  h1,h2,h3,h4{font-family:var(--display); font-weight:600; letter-spacing:-0.01em; color:var(--deep);}
+  section{padding:56px 18px;}
+  .wrap{max-width:1180px; margin:0 auto;}
+  .eyebrow{
+    font-family:var(--mono); text-transform:uppercase; letter-spacing:0.1em; font-size:11.5px;
+    color:var(--coral); display:flex; align-items:center; gap:8px; margin-bottom:10px; font-weight:600;
+  }
+  .eyebrow::before{content:''; width:18px; height:2px; background:var(--coral); border-radius:2px;}
+  h2{font-size:26px; margin-bottom:12px; line-height:1.15;}
+  .lede{color:var(--slate); font-size:15.5px; max-width:520px;}
+  .section-head{margin-bottom:32px;}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:13px 22px; border-radius:12px; font-weight:600; font-size:14px;
+    cursor:pointer; border:1px solid transparent; transition:transform .2s ease, box-shadow .2s ease;
+    font-family:var(--body); width:100%;
+  }
+  @media(min-width:520px){ .btn{width:auto;} }
+  .btn-primary{background:var(--coral); color:#fff; box-shadow:0 10px 24px rgba(255,107,69,0.30);}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border-color:var(--line); color:var(--deep); background:var(--panel);}
+  .btn-ghost:hover{border-color:var(--cyan);}
+  .btn-dark{background:var(--deep); color:#fff;}
+  .btn-sm{padding:10px 16px; font-size:13px; border-radius:10px;}
+
+  /* ===== Header ===== */
+  header{
+    position:sticky; top:0; z-index:200; background:rgba(244,251,252,0.92); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-row{display:flex; align-items:center; justify-content:space-between; padding:14px 18px;}
+  .logo{display:flex; align-items:center; gap:9px; font-family:var(--display); font-size:17px; font-weight:700; color:var(--deep);}
+  .logo-dot{width:11px; height:11px; border-radius:50%; background:var(--coral); box-shadow:0 0 0 4px rgba(255,107,69,0.18); flex-shrink:0;}
+  .logo small{display:block; font-family:var(--mono); font-size:9px; letter-spacing:0.1em; color:var(--slate); font-weight:400; margin-top:1px;}
+  nav.mainnav{
+    display:none; position:fixed; top:60px; left:0; right:0; bottom:0; background:var(--panel); z-index:199;
+    flex-direction:column; padding:22px 18px; gap:4px; overflow-y:auto;
+  }
+  nav.mainnav.open{display:flex;}
+  nav.mainnav a{padding:14px 6px; font-size:15.5px; font-weight:500; border-bottom:1px solid var(--line); color:var(--deep);}
+  nav.mainnav .nav-cta{margin-top:16px;}
+  .menu-toggle{
+    width:40px; height:40px; border-radius:10px; border:1px solid var(--line); background:var(--panel);
+    display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;
+  }
+  .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after{
+    content:''; display:block; width:16px; height:2px; background:var(--deep); border-radius:2px; position:relative; transition:.25s;
+  }
+  .menu-toggle span::before{position:absolute; top:-5px;}
+  .menu-toggle span::after{position:absolute; top:5px;}
+  .menu-toggle.open span{background:transparent;}
+  .menu-toggle.open span::before{transform:rotate(45deg); top:0;}
+  .menu-toggle.open span::after{transform:rotate(-45deg); top:0;}
+  .header-call{display:none;}
+
+  @media(min-width:900px){
+    .header-row{padding:16px 32px;}
+    nav.mainnav{
+      display:flex !important; position:static; flex-direction:row; padding:0; gap:26px; background:none;
+      width:auto; overflow:visible;
+    }
+    nav.mainnav a{padding:0; border-bottom:none; font-size:14px; color:var(--slate);}
+    nav.mainnav a:hover{color:var(--cyan);}
+    nav.mainnav .nav-cta{display:none;}
+    .menu-toggle{display:none;}
+    .header-call{display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:13px; color:var(--deep); font-weight:600;}
+    .header-actions{display:flex; align-items:center; gap:18px;}
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    padding:28px 18px 44px;
+    background:radial-gradient(ellipse 500px 340px at 90% -10%, rgba(15,169,201,0.14), transparent 60%);
+  }
+  .hero-grid{display:grid; gap:34px;}
+  .hero h1{font-size:clamp(28px,7vw,44px); line-height:1.08; margin-bottom:14px;}
+  .hero h1 .accent{color:var(--cyan);}
+  .hero .lede{font-size:16px; margin-bottom:24px; max-width:100%;}
+  .hero-actions{display:flex; flex-direction:column; gap:12px; margin-bottom:28px;}
+  @media(min-width:520px){ .hero-actions{flex-direction:row;} }
+  .hero-trust{display:flex; flex-wrap:wrap; gap:18px 26px;}
+  .trust-item{font-size:12.5px; color:var(--slate); display:flex; align-items:center; gap:7px;}
+  .trust-item svg{width:15px; height:15px; color:var(--cyan); flex-shrink:0;}
+
+  /* Signature: remote control switcher */
+  .remote{
+    background:linear-gradient(165deg, var(--deep), var(--deep-2));
+    border-radius:26px; padding:22px; max-width:340px; margin:0 auto;
+    box-shadow:var(--shadow-md); position:relative; overflow:hidden;
+  }
+  .remote::before{
+    content:''; position:absolute; top:-30%; left:-20%; width:220px; height:220px; border-radius:50%;
+    background:radial-gradient(circle, rgba(95,220,236,0.16), transparent 70%);
+  }
+  .remote-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; position:relative;}
+  .remote-brand{font-family:var(--mono); font-size:10.5px; letter-spacing:0.14em; color:rgba(255,255,255,0.5); text-transform:uppercase;}
+  .power-dot{width:8px; height:8px; border-radius:50%; background:var(--cyan-2); box-shadow:0 0 0 3px rgba(95,220,236,0.2); animation:pulse-dot 2s ease-in-out infinite;}
+  @keyframes pulse-dot{0%,100%{opacity:1;} 50%{opacity:0.4;}}
+  .remote-lcd{
+    background:#04181D; border-radius:12px; padding:16px; margin-bottom:18px; position:relative;
+    border:1px solid rgba(95,220,236,0.2);
+  }
+  .lcd-temp{font-family:var(--mono); font-size:34px; color:var(--cyan-2); font-weight:600; line-height:1;}
+  .lcd-mode{font-family:var(--mono); font-size:10.5px; color:rgba(95,220,236,0.65); letter-spacing:0.1em; margin-top:6px; text-transform:uppercase;}
+  .remote-buttons{display:flex; flex-direction:column; gap:10px; position:relative;}
+  .remote-btn{
+    display:flex; align-items:center; justify-content:space-between; width:100%;
+    padding:14px 16px; border-radius:12px; border:1px solid rgba(255,255,255,0.12);
+    background:rgba(255,255,255,0.04); color:#fff; cursor:pointer; transition:.2s ease;
+    font-family:var(--body); font-weight:600; font-size:14px;
+  }
+  .remote-btn:hover{border-color:var(--cyan-2);}
+  .remote-btn.active{background:var(--cyan); border-color:var(--cyan); color:#04181D;}
+  .remote-btn .rb-code{font-family:var(--mono); font-size:11px; opacity:0.7;}
+
+  /* ===== Marquee brands ===== */
+  .marquee-strip{border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:16px 0; overflow:hidden; background:var(--panel);}
+  .gallery-strip{padding:40px 18px;}
+  .gallery-grid{display:grid; gap:12px; grid-template-columns:1fr; max-width:1180px; margin:0 auto;}
+  @media(min-width:640px){ .gallery-grid{grid-template-columns:1.3fr 1fr;} }
+  .gallery-box{position:relative; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); min-height:180px; box-shadow:var(--shadow-sm);}
+  @media(min-width:640px){ .gallery-box{min-height:280px;} }
+  .gallery-box img{width:100%; height:100%; object-fit:cover; position:absolute; inset:0;}
+  .gallery-cap{position:absolute; left:14px; bottom:14px; right:14px; background:rgba(7,43,51,0.7); backdrop-filter:blur(6px); padding:10px 14px; border-radius:10px; color:#fff; font-size:12.5px; font-weight:600;}
+  .gallery-side{display:grid; gap:12px; grid-template-columns:1fr 1fr;}
+  @media(min-width:640px){ .gallery-side{grid-template-columns:1fr;} }
+  .marquee-track{display:flex; gap:44px; width:max-content; animation:scroll-x 24s linear infinite; align-items:center;}
+  .marquee-track span{font-family:var(--mono); font-size:12px; color:var(--slate); letter-spacing:0.05em; white-space:nowrap;}
+  @keyframes scroll-x{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+  /* ===== Services (Sale/Purchase/Repair) ===== */
+  .svc-grid{display:grid; gap:18px;}
+  @media(min-width:760px){ .svc-grid{grid-template-columns:repeat(3,1fr);} }
+  .svc-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:24px;
+    box-shadow:var(--shadow-sm); scroll-margin-top:80px;
+  }
+  .svc-icon{width:44px; height:44px; border-radius:12px; background:var(--bg-2); display:flex; align-items:center; justify-content:center; margin-bottom:16px; color:var(--cyan);}
+  .svc-card h3{font-size:18px; margin-bottom:8px;}
+  .svc-card p{color:var(--slate); font-size:14px; margin-bottom:14px;}
+  .svc-card ul{margin-bottom:16px;}
+  .svc-card li{font-size:13.5px; color:var(--slate); display:flex; gap:8px; margin-bottom:7px;}
+  .svc-card li::before{content:'✓'; color:var(--cyan); font-weight:700; flex-shrink:0;}
+
+  /* ===== Products grid ===== */
+  .filter-row{display:flex; gap:8px; overflow-x:auto; margin-bottom:24px; padding-bottom:4px;}
+  .filter-btn{
+    padding:9px 16px; border-radius:999px; border:1px solid var(--line); background:var(--panel);
+    color:var(--slate); font-size:13px; font-weight:600; white-space:nowrap; cursor:pointer;
+  }
+  .filter-btn.active{background:var(--deep); color:#fff; border-color:var(--deep);}
+  .prod-grid{display:grid; gap:16px; grid-template-columns:1fr;}
+  @media(min-width:640px){ .prod-grid{grid-template-columns:1fr 1fr;} }
+  @media(min-width:1000px){ .prod-grid{grid-template-columns:repeat(3,1fr);} }
+  .prod-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-sm);}
+  .prod-thumb{aspect-ratio:4/3; background:linear-gradient(155deg,var(--bg-2),var(--bg)); display:flex; align-items:center; justify-content:center; color:var(--cyan); position:relative; overflow:hidden;}
+  .prod-thumb img{width:100%; height:100%; object-fit:cover; position:absolute; inset:0;}
+  .prod-tag{position:absolute; top:12px; left:12px; background:var(--coral); color:#fff; font-size:10.5px; font-weight:700; padding:4px 10px; border-radius:999px; font-family:var(--mono);}
+  .prod-body{padding:16px;}
+  .prod-body h4{font-size:15.5px; margin-bottom:4px;}
+  .prod-spec{font-size:12px; color:var(--slate); margin-bottom:10px;}
+  .prod-price{display:flex; align-items:baseline; gap:6px; margin-bottom:14px;}
+  .prod-price b{font-family:var(--mono); font-size:19px; color:var(--deep);}
+  .prod-price s{font-size:12.5px; color:var(--slate);}
+
+  /* ===== Process ===== */
+  .process-list{display:flex; flex-direction:column; gap:0; margin-top:28px;}
+  .p-step{display:flex; gap:16px; padding:18px 0; border-bottom:1px solid var(--line);}
+  .p-step:last-child{border-bottom:none;}
+  .p-num{font-family:var(--mono); font-size:13px; color:var(--cyan); font-weight:700; width:30px; height:30px; border-radius:50%; border:1.5px solid var(--cyan); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .p-step h5{font-size:15px; margin-bottom:4px;}
+  .p-step p{font-size:13.5px; color:var(--slate);}
+
+  /* ===== Estimator ===== */
+  .estimator{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow-sm); margin-top:28px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-size:13px; color:var(--slate); margin-bottom:7px; font-weight:600;}
+  select, input[type=text], input[type=tel], textarea{
+    width:100%; padding:13px 14px; border-radius:10px; border:1px solid var(--line);
+    background:var(--bg); color:var(--ink); font-family:var(--body); font-size:14.5px;
+  }
+  select:focus, input:focus, textarea:focus{outline:2px solid var(--cyan); outline-offset:1px;}
+  .est-result{margin-top:18px; padding-top:18px; border-top:1px dashed var(--line); display:none;}
+  .est-result.show{display:block;}
+  .est-result b{font-family:var(--mono); font-size:24px; color:var(--coral);}
+  .est-result span{display:block; font-size:12px; color:var(--slate); margin-top:4px;}
+
+  /* ===== Sell / Repair forms ===== */
+  .form-grid{display:grid; gap:24px;}
+  @media(min-width:900px){ .form-grid{grid-template-columns:1fr 1fr;} }
+  .form-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow-sm);}
+  .form-row{display:grid; gap:14px; margin-bottom:14px;}
+  @media(min-width:520px){ .form-row.two{grid-template-columns:1fr 1fr;} }
+  .form-note{font-size:11.5px; color:var(--slate); margin-top:10px;}
+
+  /* ===== Testimonials ===== */
+  .testi-scroll{display:flex; gap:16px; overflow-x:auto; padding-bottom:8px; margin-top:24px; scroll-snap-type:x mandatory;}
+  .testi-card{flex:0 0 82%; scroll-snap-align:start; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow-sm);}
+  @media(min-width:640px){ .testi-card{flex:0 0 44%;} }
+  @media(min-width:1000px){ .testi-scroll{overflow-x:visible;} .testi-card{flex:1;} }
+  .testi-stars{color:var(--coral); font-size:13px; margin-bottom:10px; letter-spacing:2px;}
+  .testi-card p{font-size:14px; color:var(--ink); margin-bottom:14px;}
+  .testi-who{font-size:12.5px; color:var(--slate); font-weight:600;}
+
+  /* ===== FAQ ===== */
+  .faq-item{border-bottom:1px solid var(--line); padding:18px 0;}
+  .faq-q{display:flex; justify-content:space-between; align-items:center; gap:14px; cursor:pointer; font-size:15px; font-weight:600; font-family:var(--display); color:var(--deep);}
+  .faq-q .plus{transition:transform .3s ease; color:var(--coral); font-size:20px; flex-shrink:0;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .35s ease; color:var(--slate); font-size:13.5px;}
+  .faq-item.open .faq-a{max-height:220px; padding-top:12px;}
+
+  /* ===== Contact ===== */
+  .contact-grid{display:grid; gap:24px;}
+  @media(min-width:900px){ .contact-grid{grid-template-columns:1fr 1fr;} }
+  .contact-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow-sm);}
+  .contact-line{display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-bottom:1px solid var(--line);}
+  .contact-line:last-child{border-bottom:none;}
+  .contact-line svg{width:18px; height:18px; color:var(--cyan); flex-shrink:0; margin-top:2px;}
+  .contact-line b{display:block; font-size:14px;}
+  .contact-line span{font-size:13px; color:var(--slate);}
+  .map-box{border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); min-height:260px;}
+  .map-box iframe{width:100%; height:100%; min-height:260px; border:0; display:block;}
+
+  /* ===== Footer ===== */
+  footer{padding:44px 18px 90px; border-top:1px solid var(--line); background:var(--deep); color:rgba(255,255,255,0.7);}
+  .foot-grid{display:grid; gap:28px;}
+  @media(min-width:760px){ .foot-grid{grid-template-columns:1.3fr 1fr 1fr;} }
+  footer h5{color:#fff; font-size:13px; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:14px; font-family:var(--mono); font-weight:500;}
+  footer .logo{color:#fff;}
+  footer li{margin-bottom:9px; font-size:13.5px;}
+  footer li a:hover{color:var(--cyan-2);}
+  .foot-bottom{max-width:1180px; margin:34px auto 0; padding-top:20px; border-top:1px solid rgba(255,255,255,0.12); font-size:12px; text-align:center; color:rgba(255,255,255,0.45);}
+
+  /* ===== Floating WhatsApp ===== */
+  .wa-float{
+    position:fixed; bottom:20px; right:18px; width:56px; height:56px; border-radius:50%;
+    background:#25D366; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 26px rgba(37,211,102,0.45);
+    z-index:150; color:#fff;
+  }
+  .wa-float svg{width:28px; height:28px;}
+
+  [data-reveal]{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  [data-reveal].in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-row">
+    <div class="logo">
+      <span class="logo-dot"></span>
+      <div>
+        ALI RAZA
+        <small>SALE · PURCHASE · REPAIR</small>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a class="header-call" href="tel:+923192950288">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        0319 2950288
+      </a>
+      <nav class="mainnav" id="mainnav">
+        <a href="#buy">Buy AC</a>
+        <a href="#sell">Sell AC</a>
+        <a href="#repair">Repair</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="https://wa.me/923192950288" class="btn btn-primary nav-cta" target="_blank">Chat on WhatsApp</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Karachi's on-call AC experts</div>
+      <h1>Buy, sell, or fix your AC — <span class="accent">same day.</span></h1>
+      <p class="lede">New &amp; used split ACs at fair prices, instant valuation when you sell your old unit, and certified technicians for repair — all one call away.</p>
+      <div class="hero-actions">
+        <a href="#buy" class="btn btn-primary">Browse ACs for sale</a>
+        <a href="#repair" class="btn btn-ghost">Book a repair</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> 30-day repair warranty</div>
+        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> Free pickup on sell requests</div>
+        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> All major brands serviced</div>
+      </div>
+    </div>
+
+    <div class="remote" id="remote">
+      <div class="remote-top">
+        <span class="remote-brand">Ali Raza Remote</span>
+        <span class="power-dot"></span>
+      </div>
+      <div class="remote-lcd">
+        <div class="lcd-temp" id="lcdTemp">BUY</div>
+        <div class="lcd-mode" id="lcdMode">Browse new &amp; used AC units</div>
+      </div>
+      <div class="remote-buttons">
+        <button class="remote-btn active" data-mode="buy" data-target="#buy">
+          Buy an AC <span class="rb-code">01 / SALE</span>
+        </button>
+        <button class="remote-btn" data-mode="sell" data-target="#sell">
+          Sell my AC <span class="rb-code">02 / PURCHASE</span>
+        </button>
+        <button class="remote-btn" data-mode="repair" data-target="#repair">
+          Get it repaired <span class="rb-code">03 / SERVICE</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>HAIER</span><span>GREE</span><span>DAWLANCE</span><span>ORIENT</span><span>PEL</span><span>SAMSUNG</span><span>LG</span><span>PANASONIC</span><span>TCL</span><span>KENWOOD</span>
+    <span>HAIER</span><span>GREE</span><span>DAWLANCE</span><span>ORIENT</span><span>PEL</span><span>SAMSUNG</span><span>LG</span><span>PANASONIC</span><span>TCL</span><span>KENWOOD</span>
+  </div>
+</div>
+
+<section class="gallery-strip">
+  <div class="gallery-grid">
+    <div class="gallery-box">
+      <img src="https://images.unsplash.com/photo-1758545814875-c2f0a0c89943?auto=format&fit=crop&w=900&q=70" alt="AC units in stock at Ali Raza" loading="lazy">
+      <div class="gallery-cap">Fresh stock — new &amp; inspected-used units in store</div>
+    </div>
+    <div class="gallery-side">
+      <div class="gallery-box">
+        <img src="https://images.unsplash.com/photo-1642749776312-aa42ce20c9f5?auto=format&fit=crop&w=600&q=70" alt="AC installation and repair team on site" loading="lazy">
+        <div class="gallery-cap">On-site installation &amp; repair</div>
+      </div>
+      <div class="gallery-box">
+        <img src="https://images.unsplash.com/photo-1774851218623-900286a77155?auto=format&fit=crop&w=600&q=70" alt="Old AC units collected for purchase" loading="lazy">
+        <div class="gallery-cap">Old units picked up when you sell</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What we do</div>
+      <h2>Three services, one number to call</h2>
+      <p class="lede">Whether you're upgrading, clearing out an old unit, or dealing with an AC that won't cool — we handle it end to end.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card" id="buy-card" data-reveal>
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+        <h3>Sale</h3>
+        <p>Brand-new and inspected used ACs, inverter &amp; non-inverter, delivered and installed.</p>
+        <ul>
+          <li>1, 1.5 &amp; 2 Ton options</li>
+          <li>Free standard installation</li>
+          <li>1-year compressor warranty on new units</li>
+        </ul>
+        <a href="#buy" class="btn btn-ghost btn-sm">See units for sale</a>
+      </div>
+      <div class="svc-card" id="sell-card" data-reveal>
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>Purchase</h3>
+        <p>Selling an old or non-working AC? Get a fair cash offer, we pick it up from your door.</p>
+        <ul>
+          <li>Working &amp; non-working units accepted</li>
+          <li>Same-day valuation</li>
+          <li>Free pickup across Karachi</li>
+        </ul>
+        <a href="#sell" class="btn btn-ghost btn-sm">Get a valuation</a>
+      </div>
+      <div class="svc-card" id="repair-card" data-reveal>
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.77z"/></svg></div>
+        <h3>Repair</h3>
+        <p>Gas leaks, no-cooling issues, PCB faults, noise, or installation — fixed by trained technicians.</p>
+        <ul>
+          <li>Diagnosis before any repair</li>
+          <li>Genuine spare parts</li>
+          <li>30-day service warranty</li>
+        </ul>
+        <a href="#repair" class="btn btn-ghost btn-sm">Book a repair</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="buy" style="background:var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">For sale</div>
+      <h2>ACs ready for same-week delivery</h2>
+      <p class="lede">Prices include standard installation within Karachi. WhatsApp us the model to confirm current stock.</p>
+    </div>
+    <div class="filter-row">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="new">New</button>
+      <button class="filter-btn" data-filter="used">Used / Inspected</button>
+      <button class="filter-btn" data-filter="inverter">Inverter</button>
+    </div>
+    <div class="prod-grid" id="prodGrid">
+      <div class="prod-card" data-type="new inverter">
+        <div class="prod-thumb"><span class="prod-tag">NEW</span><img src="https://images.unsplash.com/photo-1718203862467-c33159fdc504?auto=format&fit=crop&w=500&q=70" alt="Haier 1.5 Ton Inverter AC" loading="lazy"></div>
+        <div class="prod-body">
+          <h4>Haier 1.5 Ton Inverter</h4>
+          <div class="prod-spec">HSU-18 Series · DC Inverter · Heat &amp; Cool</div>
+          <div class="prod-price"><b>PKR 148,500</b><s>158,000</s></div>
+          <a href="https://wa.me/923192950288?text=Hi%2C%20I%27m%20interested%20in%20the%20Haier%201.5%20Ton%20Inverter%20AC" target="_blank" class="btn btn-primary btn-sm">Order on WhatsApp</a>
+        </div>
+      </div>
+      <div class="prod-card" data-type="new inverter">
+        <div class="prod-thumb"><span class="prod-tag">NEW</span><img src="https://images.unsplash.com/photo-1545649311-24d0ac00ae82?auto=format&fit=crop&w=500&q=70" alt="Gree 1 Ton Inverter AC" loading="lazy"></div>
+        <div class="prod-body">
+          <h4>Gree 1 Ton Inverter</h4>
+          <div class="prod-spec">Fairy Series · DC Inverter · Cool Only</div>
+          <div class="prod-price"><b>PKR 112,000</b></div>
+          <a href="https://wa.me/923192950288?text=Hi%2C%20I%27m%20interested%20in%20the%20Gree%201%20Ton%20Inverter%20AC" target="_blank" class="btn btn-primary btn-sm">Order on WhatsApp</a>
+        </div>
+      </div>
+      <div class="prod-card" data-type="new">
+        <div class="prod-thumb"><span class="prod-tag">NEW</span><img src="https://images.unsplash.com/photo-1681042803902-f79c240d8f03?auto=format&fit=crop&w=500&q=70" alt="Dawlance 1.5 Ton AC" loading="lazy"></div>
+        <div class="prod-body">
+          <h4>Dawlance 1.5 Ton</h4>
+          <div class="prod-spec">Elegance Series · Non-Inverter · Cool Only</div>
+          <div class="prod-price"><b>PKR 89,900</b></div>
+          <a href="https://wa.me/923192950288?text=Hi%2C%20I%27m%20interested%20in%20the%20Dawlance%201.5%20Ton%20AC" target="_blank" class="btn btn-primary btn-sm">Order on WhatsApp</a>
+        </div>
+      </div>
+      <div class="prod-card" data-type="used inverter">
+        <div class="prod-thumb"><span class="prod-tag" style="background:var(--cyan);">INSPECTED USED</span><img src="https://images.unsplash.com/photo-1566917064245-1c6bff30dbf1?auto=format&fit=crop&w=500&q=70" alt="Used Orient 1.5 Ton Inverter AC" loading="lazy"></div>
+        <div class="prod-body">
+          <h4>Orient 1.5 Ton Inverter</h4>
+          <div class="prod-spec">2 years old · Gas refilled · Tested 100%</div>
+          <div class="prod-price"><b>PKR 62,000</b></div>
+          <a href="https://wa.me/923192950288?text=Hi%2C%20I%27m%20interested%20in%20the%20used%20Orient%201.5%20Ton%20Inverter%20AC" target="_blank" class="btn btn-primary btn-sm">Order on WhatsApp</a>
+        </div>
+      </div>
+      <div class="prod-card" data-type="used">
+        <div class="prod-thumb"><span class="prod-tag" style="background:var(--cyan);">INSPECTED USED</span><img src="https://images.unsplash.com/photo-1722131646940-b821a6cc6252?auto=format&fit=crop&w=500&q=70" alt="Used PEL 1 Ton AC" loading="lazy"></div>
+        <div class="prod-body">
+          <h4>PEL 1 Ton</h4>
+          <div class="prod-spec">3 years old · Full service done</div>
+          <div class="prod-price"><b>PKR 41,500</b></div>
+          <a href="https://wa.me/923192950288?text=Hi%2C%20I%27m%20interested%20in%20the%20used%20PEL%201%20Ton%20AC" target="_blank" class="btn btn-primary btn-sm">Order on WhatsApp</a>
+        </div>
+      </div>
+      <div class="prod-card" data-type="new inverter">
+        <div class="prod-thumb"><span class="prod-tag">NEW</span><img src="https://images.unsplash.com/photo-1698479603408-1a66a6d9e80f?auto=format&fit=crop&w=500&q=70" alt="TCL 2 Ton Inverter AC" loading="lazy"></div>
+        <div class="prod-body">
+          <h4>TCL 2 Ton Inverter</h4>
+          <div class="prod-spec">T-Pro Series · DC Inverter · Heat &amp; Cool</div>
+          <div class="prod-price"><b>PKR 189,000</b></div>
+          <a href="https://wa.me/923192950288?text=Hi%2C%20I%27m%20interested%20in%20the%20TCL%202%20Ton%20Inverter%20AC" target="_blank" class="btn btn-primary btn-sm">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sell">
+  <div class="wrap">
+    <div class="form-grid">
+      <div>
+        <div class="eyebrow">Purchase</div>
+        <h2>Sell your old AC in one message</h2>
+        <p class="lede" style="margin-bottom:20px;">Tell us the brand, size, and condition — we'll send a cash offer and arrange free pickup, usually within 24 hours.</p>
+        <div class="process-list">
+          <div class="p-step">
+            <div class="p-num">1</div>
+            <div><h5>Submit details</h5><p>Fill the form with your AC's brand, tonnage and condition.</p></div>
+          </div>
+          <div class="p-step">
+            <div class="p-num">2</div>
+            <div><h5>Get an offer</h5><p>We reply on WhatsApp with an estimated price, usually same day.</p></div>
+          </div>
+          <div class="p-step">
+            <div class="p-num">3</div>
+            <div><h5>Free pickup &amp; payment</h5><p>Accept the offer, we collect the unit and pay on the spot.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="form-card">
+        <form id="sellForm">
+          <div class="form-row two">
+            <div class="field"><label>Your name</label><input type="text" id="sName" required></div>
+            <div class="field"><label>WhatsApp number</label><input type="tel" id="sPhone" required placeholder="03XX XXXXXXX"></div>
+          </div>
+          <div class="form-row two">
+            <div class="field">
+              <label>AC brand</label>
+              <select id="sBrand">
+                <option>Haier</option><option>Gree</option><option>Dawlance</option><option>Orient</option>
+                <option>PEL</option><option>Samsung</option><option>LG</option><option>Panasonic</option>
+                <option>TCL</option><option>Kenwood</option><option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Tonnage</label>
+              <select id="sTon">
+                <option>1 Ton</option><option>1.5 Ton</option><option>2 Ton</option><option>Not sure</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row two">
+            <div class="field">
+              <label>Condition</label>
+              <select id="sCondition">
+                <option>Working fine</option><option>Working but weak cooling</option>
+                <option>Not cooling</option><option>Not working at all</option>
+              </select>
+            </div>
+            <div class="field"><label>Approx. age</label><input type="text" id="sAge" placeholder="e.g. 3 years"></div>
+          </div>
+          <div class="field"><label>Pickup address</label><input type="text" id="sAddress" placeholder="Area, Karachi" required></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Get my offer on WhatsApp</button>
+          <p class="form-note">Submitting opens WhatsApp with your details pre-filled — nothing is charged.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="repair" style="background:var(--bg-2);">
+  <div class="wrap">
+    <div class="form-grid">
+      <div class="form-card">
+        <h3 style="margin-bottom:16px;">Book a repair visit</h3>
+        <form id="repairForm">
+          <div class="form-row two">
+            <div class="field"><label>Your name</label><input type="text" id="rName" required></div>
+            <div class="field"><label>WhatsApp number</label><input type="tel" id="rPhone" required placeholder="03XX XXXXXXX"></div>
+          </div>
+          <div class="form-row two">
+            <div class="field">
+              <label>AC brand</label>
+              <select id="rBrand">
+                <option>Haier</option><option>Gree</option><option>Dawlance</option><option>Orient</option>
+                <option>PEL</option><option>Samsung</option><option>LG</option><option>Panasonic</option>
+                <option>TCL</option><option>Kenwood</option><option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Issue</label>
+              <select id="rIssue">
+                <option>Not cooling</option><option>Gas leak / low gas</option><option>Water leaking</option>
+                <option>Strange noise</option><option>Not turning on</option><option>Installation / uninstallation</option>
+                <option>General service &amp; cleaning</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label>Preferred visit time</label><input type="text" id="rTime" placeholder="e.g. Tomorrow morning"></div>
+          <div class="field"><label>Address</label><input type="text" id="rAddress" placeholder="Area, Karachi" required></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Book on WhatsApp</button>
+          <p class="form-note">We'll confirm your slot on WhatsApp and share the technician's estimated arrival time.</p>
+        </form>
+      </div>
+      <div>
+        <div class="eyebrow">Service</div>
+        <h2>Not sure what's wrong? Get a rough estimate</h2>
+        <p class="lede" style="margin-bottom:0;">Pick your AC type and issue for a typical price range — final cost is confirmed after the technician's free diagnosis.</p>
+        <div class="estimator">
+          <div class="field">
+            <label>AC type</label>
+            <select id="estType">
+              <option value="split">Split AC</option>
+              <option value="window">Window AC</option>
+              <option value="inverter">Inverter Split AC</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Issue</label>
+            <select id="estIssue">
+              <option value="gas">Gas leak / refilling</option>
+              <option value="cooling">Not cooling properly</option>
+              <option value="pcb">PCB / control board fault</option>
+              <option value="service">General service &amp; cleaning</option>
+              <option value="install">Installation / relocation</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-dark" id="estBtn" style="width:100%;">Show estimate</button>
+          <div class="est-result" id="estResult">
+            <b id="estPrice">PKR 0</b>
+            <span>Typical range — confirmed after free on-site diagnosis.</span>
+          </div>
+        </div>
+        <div class="process-list">
+          <div class="p-step">
+            <div class="p-num">1</div>
+            <div><h5>Book your slot</h5><p>Call or WhatsApp us your issue and preferred time.</p></div>
+          </div>
+          <div class="p-step">
+            <div class="p-num">2</div>
+            <div><h5>Free diagnosis</h5><p>Our technician inspects the unit and confirms the exact issue.</p></div>
+          </div>
+          <div class="p-step">
+            <div class="p-num">3</div>
+            <div><h5>Transparent quote</h5><p>You approve the price before any repair work starts.</p></div>
+          </div>
+          <div class="p-step">
+            <div class="p-num">4</div>
+            <div><h5>Repair &amp; test</h5><p>Fixed on the spot in most cases, then tested for full cooling.</p></div>
+          </div>
+          <div class="p-step">
+            <div class="p-num">5</div>
+            <div><h5>30-day warranty</h5><p>Free follow-up visit if the same issue happens again.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Customers</div>
+      <h2>What people are saying</h2>
+    </div>
+    <div class="testi-scroll">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Sold my old 1.5 Ton within a day — they picked it up from my flat and paid cash on the spot."</p>
+        <div class="testi-who">— Ahsan R., Gulshan-e-Iqbal</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Technician found the gas leak in ten minutes and explained the price before touching anything."</p>
+        <div class="testi-who">— Sana M., DHA Phase 6</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Bought a new inverter unit, installed same evening. No pressure to buy the expensive model."</p>
+        <div class="testi-who">— Bilal K., North Nazimabad</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--bg-2);">
+  <div class="wrap" style="max-width:760px;">
+    <div class="section-head">
+      <div class="eyebrow">Questions</div>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq-item open">
+      <div class="faq-q"><span>Do you buy non-working ACs too?</span><span class="plus">+</span></div>
+      <div class="faq-a"><p>Yes — working, weak-cooling, and completely non-working units are all accepted. The offer reflects the condition after a quick inspection.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>Which areas do you cover?</span><span class="plus">+</span></div>
+      <div class="faq-a"><p>We currently cover all major areas of Karachi. Mention your area when you message us to confirm same-day availability.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>Is there a warranty on repairs?</span><span class="plus">+</span></div>
+      <div class="faq-a"><p>Every repair comes with a 30-day service warranty — if the same issue returns, the follow-up visit is free.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>Do you only sell inverter ACs?</span><span class="plus">+</span></div>
+      <div class="faq-a"><p>No, we stock both inverter and non-inverter models across major brands, new and inspected-used.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>How fast can a technician visit?</span><span class="plus">+</span></div>
+      <div class="faq-a"><p>Most repair bookings get a same-day visit if requested before 3 PM, subject to your area and technician availability.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Get in touch</div>
+      <h2>Talk to us directly</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <div><b>Call or WhatsApp</b><span>0319 2950288</span></div>
+        </div>
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" fill="none"/><path d="M22 6 12 13 2 6"/></svg>
+          <div><b>Email</b><span>info@alirazaac.pk</span></div>
+        </div>
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><b>Service area</b><span>Karachi — all major towns</span></div>
+        </div>
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <div><b>Hours</b><span>Every day, 9 AM – 9 PM</span></div>
+        </div>
+        <a href="https://wa.me/923192950288" target="_blank" class="btn btn-primary" style="width:100%; margin-top:18px;">Chat on WhatsApp</a>
+      </div>
+      <div class="map-box">
+        <iframe src="https://www.google.com/maps?q=Karachi,Pakistan&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="logo" style="margin-bottom:14px;">
+        <span class="logo-dot"></span>
+        <div>ALI RAZA<small style="color:rgba(255,255,255,0.5);">SALE · PURCHASE · REPAIR</small></div>
+      </div>
+      <p style="font-size:13px; max-width:280px; color:rgba(255,255,255,0.55);">Karachi's on-call AC partner — new &amp; used units, fair valuations, and same-day repair.</p>
+    </div>
+    <div>
+      <h5>Quick links</h5>
+      <ul>
+        <li><a href="#buy">Buy an AC</a></li>
+        <li><a href="#sell">Sell your AC</a></li>
+        <li><a href="#repair">Book repair</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <ul>
+        <li>0319 2950288</li>
+        <li>info@alirazaac.pk</li>
+        <li>Karachi, Pakistan</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">© <span id="year"></span> Ali Raza. All rights reserved.</div>
+</footer>
+
+<a href="https://wa.me/923192950288" target="_blank" class="wa-float" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C10 9 9.5 7.8 9.3 7.3c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.1 3 .1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.5-.3Z"/><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7 3.9Z"/></svg>
+</a>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile nav
+  const menuToggle = document.getElementById('menuToggle');
+  const mainnav = document.getElementById('mainnav');
+  menuToggle.addEventListener('click', () => {
+    mainnav.classList.toggle('open');
+    menuToggle.classList.toggle('open');
+  });
+  mainnav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mainnav.classList.remove('open');
+    menuToggle.classList.remove('open');
+  }));
+
+  // Remote control switcher
+  const remoteBtns = document.querySelectorAll('.remote-btn');
+  const lcdTemp = document.getElementById('lcdTemp');
+  const lcdMode = document.getElementById('lcdMode');
+  const modeCopy = {
+    buy: { temp: 'BUY', mode: 'Browse new & used AC units' },
+    sell: { temp: 'SELL', mode: 'Get a cash offer for your old AC' },
+    repair: { temp: 'FIX', mode: 'Book a same-day repair visit' }
+  };
+  remoteBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      remoteBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const m = modeCopy[btn.dataset.mode];
+      lcdTemp.textContent = m.temp;
+      lcdMode.textContent = m.mode;
+      const target = document.querySelector(btn.dataset.target);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Product filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const prodCards = document.querySelectorAll('#prodGrid .prod-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      prodCards.forEach(card => {
+        card.style.display = (f === 'all' || card.dataset.type.includes(f)) ? '' : 'none';
+      });
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // Repair cost estimator
+  const estRanges = {
+    'split-gas': '3,000 – 6,000',
+    'split-cooling': '2,000 – 5,000',
+    'split-pcb': '4,500 – 12,000',
+    'split-service': '1,500 – 2,500',
+    'split-install': '2,500 – 4,500',
+    'window-gas': '2,500 – 5,000',
+    'window-cooling': '1,800 – 4,000',
+    'window-pcb': '3,500 – 8,000',
+    'window-service': '1,200 – 2,000',
+    'window-install': '2,000 – 3,500',
+    'inverter-gas': '4,000 – 8,000',
+    'inverter-cooling': '2,500 – 6,000',
+    'inverter-pcb': '6,000 – 16,000',
+    'inverter-service': '1,800 – 3,000',
+    'inverter-install': '3,000 – 5,500'
+  };
+  document.getElementById('estBtn').addEventListener('click', () => {
+    const type = document.getElementById('estType').value;
+    const issue = document.getElementById('estIssue').value;
+    const range = estRanges[type + '-' + issue] || '2,000 – 6,000';
+    document.getElementById('estPrice').textContent = 'PKR ' + range;
+    document.getElementById('estResult').classList.add('show');
+  });
+
+  // Sell form -> WhatsApp
+  document.getElementById('sellForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const msg = `🔧 *Sell My AC — Ali Raza*\n\n` +
+      `*Name:* ${document.getElementById('sName').value}\n` +
+      `*Phone:* ${document.getElementById('sPhone').value}\n` +
+      `*Brand:* ${document.getElementById('sBrand').value}\n` +
+      `*Tonnage:* ${document.getElementById('sTon').value}\n` +
+      `*Condition:* ${document.getElementById('sCondition').value}\n` +
+      `*Age:* ${document.getElementById('sAge').value || 'Not specified'}\n` +
+      `*Pickup address:* ${document.getElementById('sAddress').value}`;
+    window.open('https://wa.me/923192950288?text=' + encodeURIComponent(msg), '_blank');
+  });
+
+  // Repair form -> WhatsApp
+  document.getElementById('repairForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const msg = `❄️ *Book Repair — Ali Raza*\n\n` +
+      `*Name:* ${document.getElementById('rName').value}\n` +
+      `*Phone:* ${document.getElementById('rPhone').value}\n` +
+      `*Brand:* ${document.getElementById('rBrand').value}\n` +
+      `*Issue:* ${document.getElementById('rIssue').value}\n` +
+      `*Preferred time:* ${document.getElementById('rTime').value || 'Any time'}\n` +
+      `*Address:* ${document.getElementById('rAddress').value}`;
+    window.open('https://wa.me/923192950288?text=' + encodeURIComponent(msg), '_blank');
+  });
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
